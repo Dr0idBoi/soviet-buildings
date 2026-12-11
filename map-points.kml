@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Советский модернизм в провинции</name>
+    <Placemark>
+      <name>Челябинск. Торговый центр</name>
+      <description>Каслинская улица, 64. Две дуги крыши и угол между ними удобно рассматривать со стороны Миасса.</description>
+      <Point><coordinates>61.392444,55.173223,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Великий Новгород. Театр Достоевского</name>
+      <description>Великая улица, 14. С набережной виден весь ансамбль, а вблизи хорошо читаются разомкнутые арки.</description>
+      <Point><coordinates>31.281483,58.529781,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Калуга. Музей истории космонавтики</name>
+      <description>Улица Академика Королёва, 2. Старый корпус с планетарием лучше смотреть сбоку от наружной лестницы.</description>
+      <Point><coordinates>36.230726,54.517075,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Калуга. Дом-музей Циолковского</name>
+      <description>Улица Циолковского, 79. Деревянный дом и мастерская учёного.</description>
+      <Point><coordinates>36.230249,54.511151,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Пущино. Институт фундаментальных проблем биологии РАН</name>
+      <description>Институтская улица. Метка у корпуса со снимка Артёма Светлова; точка обозначает ракурс фотографии.</description>
+      <Point><coordinates>37.606082,54.832419,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Пущино. Мозаика «Древо жизни»</name>
+      <description>Институтская улица, 3А. Панно Виталия Петрова на фасаде бывшей столовой «Зеленая Зона».</description>
+      <Point><coordinates>37.609035,54.832298,0</coordinates></Point>
+    </Placemark>
+  </Document>
+</kml>

@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Четыре города, архивные фотографии, схемы и карта советского модернизма: Челябинск, Великий Новгород, Калуга и Пущино.">
+  <meta name="theme-color" content="#edc85c">
+  <title>Советский модернизм в провинции</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face {
+      font-family: Golos;
+      src: url("fonts/golos-cyrillic.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+      unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+    }
+    @font-face {
+      font-family: Golos;
+      src: url("fonts/golos-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+      unicode-range: U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;
+    }
+    @font-face {
+      font-family: "PT Serif";
+      src: url("fonts/pt-serif-cyrillic.woff2") format("woff2");
+      font-display: swap;
+      unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+    }
+    @font-face {
+      font-family: "PT Serif";
+      src: url("fonts/pt-serif-latin.woff2") format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;
+    }
+    :root {
+      color-scheme: light;
+      --paper: #f1e9d7;
+      --ink: #291c18;
+      --muted: #5e4d45;
+      --red: #993722;
+      --wine: #3a211d;
+      --yellow: #edc85c;
+      --line: #c0aa8f;
+      --wash: #e3d5bb;
+      --gutter: clamp(18px, 5vw, 76px);
+      --wide: 1392px;
+      --column: 676px;
+      --serif: "PT Serif", Georgia, serif;
+      --sans: Golos, Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); }
+    a { color: var(--red); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    img { display: block; width: 100%; height: auto; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3, button, summary, .city, .site-nav, .credit, figcaption, .places, .map-ui, footer {
+      font-family: var(--sans);
+    }
+    .wide { width: min(var(--wide), 100% - var(--gutter) * 2); margin-inline: auto; }
+    .reading { width: min(var(--column), 100% - var(--gutter) * 2); margin-inline: auto; }
+    .skip { position: absolute; z-index: 1; background: var(--paper); padding: 12px; transform: translateY(-150%); }
+    .skip:focus { transform: none; }
+    .masthead { background: var(--wine); }
+    .cover-layout { width: min(1600px, 100%); margin-inline: auto; display: grid; grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); align-items: stretch; }
+    .cover-copy { background: var(--yellow); padding: clamp(23px, 3.8vw, 66px); display: grid; align-content: center; position: relative; }
+    h1 { font-size: clamp(36px, 5vw, 80px); line-height: .96; letter-spacing: -.055em; font-weight: 800; }
+    h1 span { display: block; }
+    .subtitle { max-width: 24ch; margin-top: 21px; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.23; }
+    .cover-figure { display: grid; grid-template-rows: 1fr auto; min-width: 0; color: var(--paper); }
+    .cover-figure img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 59%; }
+    .cover-figure figcaption { margin: 0; padding: 11px 20px; color: var(--paper); }
+    figcaption { margin-top: 10px; font-size: .86rem; line-height: 1.55; color: var(--muted); }
+    .credit { font-size: .78rem; }
+    .site-nav { display: flex; flex-wrap: wrap; column-gap: clamp(14px, 3vw, 38px); padding-block: 4px; border-block-start: 1px solid #876b5c; font-size: .88rem; }
+    .site-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    .site-nav a:last-child { color: var(--yellow); }
+    .masthead :focus-visible, .film :focus-visible { outline-color: var(--yellow); }
+    main { padding-block-start: clamp(39px, 5vw, 80px); }
+    .story + .story, .practical, .map-section, .archive, .notes { margin-block-start: clamp(60px, 8vw, 114px); }
+    .city { margin-block-end: 20px; color: var(--red); font-size: clamp(32px, 5vw, 72px); font-weight: 760; letter-spacing: -.065em; line-height: .98; }
+    .prose { font-size: clamp(18px, 2vw, 21px); line-height: 1.63; }
+    .prose > p + p { margin-block-start: 1em; }
+    .prose .lead { font-size: 1.13em; line-height: 1.49; }
+    .note-ref { font: 650 .71em var(--sans); vertical-align: super; line-height: 0; margin-inline-start: .24em; }
+    .note-ref a { text-decoration: none; }
+    .note-ref a:hover { text-decoration: underline; }
+    .inset, .pair, .medium, .panorama { margin-block: clamp(26px, 4vw, 58px); }
+    .medium { width: min(940px, 100% - var(--gutter) * 2); margin-inline: auto; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 36px); align-items: start; }
+    .pair.novgorod { grid-template-columns: minmax(0, 1fr) minmax(0, 1.135fr); }
+    .pair em { display: block; font-size: 1rem; color: var(--ink); font-weight: 650; font-style: normal; }
+    .pair.novgorod figcaption { border-top: 2px solid var(--red); padding-top: 7px; }
+    .caluga-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4.7fr); gap: clamp(26px, 6vw, 90px); align-items: center; }
+    .caluga-layout .inset { margin-block: 0; }
+    .caluga-layout .prose { max-width: 555px; }
+    .terrain-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 85px); align-items: center; margin-block: clamp(34px, 5vw, 70px); }
+    .terrain-layout .inset { margin: 0; }
+    .enlarge { font-weight: 600; display: inline-block; padding-block: 7px; }
+    .photo-stage { position: relative; }
+    .roof-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .tools, .map-modes { font: 500 .9rem var(--sans); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-block: 12px; }
+    .tools button, .map-modes button {
+      min-height: 42px; border: 1px solid var(--line); border-radius: 0; background: transparent;
+      padding: 8px 11px; color: var(--ink); font: inherit; cursor: pointer;
+    }
+    .tools button:hover, .map-modes button:hover { border-color: var(--red); }
+    .tools button[aria-pressed="true"], .map-modes button[aria-pressed="true"] { color: var(--paper); background: var(--red); border-color: var(--red); }
+    .roof-explanation { min-height: 2lh; font-family: var(--sans); font-size: .92rem; color: var(--muted); line-height: 1.5; }
+    .film { background: var(--wine); color: var(--paper); padding: clamp(16px, 4vw, 46px); margin-block: clamp(30px, 5vw, 72px); }
+    .film h3 { font: 760 clamp(25px, 3.7vw, 49px)/1 var(--sans); letter-spacing: -.045em; margin-bottom: 20px; }
+    .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #1f1512; }
+    .film figcaption { color: var(--paper); }
+    .film a { color: var(--yellow); }
+    .film-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 0 15px; }
+    .film-heading p { font: 500 .86rem var(--sans); color: var(--yellow); margin-bottom: 12px; }
+    .panorama-view { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: var(--red) var(--wash); background: var(--wine); }
+    .panorama-view img { width: auto; min-width: 100%; height: clamp(190px, 29vw, 385px); max-width: none; }
+    .panorama-control { font: 500 .87rem var(--sans); display: grid; grid-template-columns: auto minmax(60px, 1fr); align-items: center; gap: 10px 18px; margin-block: 12px 0; }
+    .panorama-control input { width: 100%; accent-color: var(--red); margin: 0; min-height: 32px; cursor: ew-resize; }
+    .practical h2, .map-section h2 { font-size: clamp(31px, 5vw, 61px); font-weight: 650; letter-spacing: -.048em; line-height: 1.06; margin-block-end: 24px; }
+    .map-section { background: var(--yellow); padding-block: clamp(30px, 5vw, 66px); }
+    .map-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: clamp(25px, 4vw, 63px); align-items: start; }
+    .places, .place-list { list-style: none; padding: 0; margin: 0; }
+    .places > li { border-top: 1px solid #8e6e38; padding-block: 12px; }
+    .places h3 { font-weight: 650; font-size: .91rem; margin-block-end: 4px; }
+    .place-list li { padding: 4px 0; scroll-margin-block-start: 24px; }
+    .place-list li:target { background: var(--paper); outline: 2px solid var(--red); outline-offset: 5px; }
+    .place-list a { display: block; width: fit-content; min-height: 37px; color: #682b1d; font-size: .94rem; line-height: 1.5; }
+    .place-list small { display: block; color: var(--wine); font-size: .79rem; line-height: 1.5; }
+    .map-modes { margin: 0 0 11px; }
+    .map-modes button { border-color: #8e6e38; }
+    .map-panel { height: clamp(360px, 39vw, 540px); background: var(--wash); }
+    .map-panel iframe, .local-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .local-map { height: clamp(320px, 42vw, 415px); background: var(--wash); }
+    .map-caption { color: var(--ink); margin-top: 8px; }
+    .map-caption a { color: #682b1d; }
+    .archive { padding-block-end: clamp(38px, 6vw, 72px); }
+    .archive details { border-block: 1px solid var(--line); }
+    .archive summary, .photo-credits summary { padding-block: 16px; color: var(--red); font: 650 1.12rem var(--sans); cursor: pointer; }
+    .archive summary:hover { text-decoration: underline; }
+    .archive-group { padding-block: 6px 26px; }
+    .archive-group h3 { margin-block: 12px; font-size: 1rem; font-weight: 650; }
+    .archive-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .archive-photos img { aspect-ratio: 3 / 2; object-fit: contain; object-position: center; background: var(--wash); }
+    .notes { padding-block: 30px 42px; border-top: 1px solid var(--line); }
+    .notes h2 { font-size: 1.55rem; margin-bottom: 14px; }
+    .notes ol { padding-inline-start: 1.45em; margin-block: 0 22px; }
+    .notes li { padding: 5px 0; font: 400 .88rem/1.53 var(--sans); }
+    .notes li:target { background: var(--wash); }
+    .notes .return { margin-inline-start: .35em; }
+    .photo-credits { border-top: 1px solid var(--line); }
+    .photo-credits ul { padding-inline-start: 1.25em; }
+    footer { border-top: 1px solid var(--line); padding-block: 18px 34px; font-size: .83rem; color: var(--muted); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+    @media (min-width: 1000px) {
+      .cover-copy::after {
+        content: ""; position: absolute; inset: 0 auto auto 100%; z-index: 1;
+        width: clamp(35px, 5vw, 82px); height: 45%; pointer-events: none;
+        background: var(--yellow); clip-path: polygon(0 0, 100% 0, 0 100%);
+      }
+    }
+    @media (max-width: 760px) {
+      .cover-layout { grid-template-columns: minmax(0, 1fr); }
+      .cover-copy { padding: 34px var(--gutter) 26px; }
+      .cover-figure img { height: auto; object-fit: contain; }
+      .cover-figure figcaption { padding-inline: var(--gutter); }
+      .subtitle { max-width: 30ch; }
+      .caluga-layout, .terrain-layout, .map-layout { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+      .caluga-layout .inset { max-width: 540px; }
+      .caluga-layout .prose { max-width: none; }
+      .archive-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .pair, .pair.novgorod { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .archive-photos { grid-template-columns: minmax(0, 1fr); }
+      .map-panel { height: 360px; }
+    }
+    @media print {
+      .site-nav, .map-ui, .archive, .skip, .tools, .film video, .local-map, .panorama-control { display: none !important; }
+      .story + .story, .practical, .map-section { margin-block-start: 30px; }
+      figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#text">К тексту статьи</a>
+  <header class="masthead">
+    <div class="cover-layout">
+      <div class="cover-copy">
+        <h1>Советский <span>модернизм</span> <span>в провинции</span></h1>
+        <p class="subtitle">Как найти архитектурные шедевры там, где их не ждёшь</p>
+      </div>
+      <figure class="cover-figure">
+        <img src="images/cover-1280.webp" srcset="images/cover-800.webp 800w, images/cover-1280.webp 1280w, images/cover-1920.webp 1920w"
+          sizes="(max-width: 760px) 100vw, (max-width: 1600px) 61vw, 965px" width="1920" height="1010" fetchpriority="high"
+          alt="Торговый центр в Челябинске с высоты. Две дуги крыши сходятся в ближнем углу здания.">
+        <figcaption>Челябинский Торговый центр, 2025. Вячеслав Бухаров. CC BY-SA 4.0.</figcaption>
+      </figure>
+    </div>
+    <nav class="site-nav wide" aria-label="По статье">
+      <a href="#chelyabinsk">Челябинск</a>
+      <a href="#novgorod">Великий Новгород</a>
+      <a href="#kaluga">Калуга</a>
+      <a href="#pushchino">Пущино</a>
+      <a href="#map">Адреса на карте</a>
+    </nav>
+  </header>
+
+  <main id="text" tabindex="-1">
+    <article aria-label="Советский модернизм в провинции">
+      <section class="story" id="chelyabinsk" aria-labelledby="chelyabinsk-title">
+        <div class="reading prose">
+          <h2 class="city" id="chelyabinsk-title">Челябинск</h2>
+          <p class="lead">У челябинского Торгового центра на Каслинской, 64, крыша площадью около гектара. В декабре 1975 года центр открылся. В одном зале покупали одежду, в другом смотрели показы мод. Если покупка требовала мелкой переделки, её можно было отнести в мастерскую при магазине. На крыше со стороны Миасса видны две широкие дуги, которые сходятся почти у земли. Опоры спрятаны в углах.<sup class="note-ref" id="cite-1"><a href="#note-1" aria-label="Сноска 1">1</a></sup></p>
+        </div>
+        <figure class="medium" id="roof-reader">
+          <div class="photo-stage">
+            <img src="images/trade-center-2011-1440.webp" width="1440" height="987" loading="lazy" decoding="async" alt="Две дуги в отражении Миасса. Под крышей видна длинная полоса остекления.">
+            <svg class="roof-overlay" viewBox="0 0 1440 987" aria-hidden="true" focusable="false" hidden>
+              <g id="roof-arches" fill="none" stroke="#ffe075" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" hidden>
+                <path d="M92 444 Q340 346 586 485"/>
+                <path d="M697 458 Q1037 314 1290 501"/>
+              </g>
+              <g id="roof-corner" hidden>
+                <circle cx="640" cy="505" r="44" fill="none" stroke="#ffe075" stroke-width="8"/>
+                <circle cx="640" cy="505" r="6" fill="#ffe075"/>
+              </g>
+            </svg>
+          </div>
+          <div class="tools" role="group" aria-label="Детали крыши на фотографии" hidden>
+            <button type="button" aria-pressed="true" data-roof-view="photo">Фотография</button>
+            <button type="button" aria-pressed="false" data-roof-view="arches">Две дуги</button>
+            <button type="button" aria-pressed="false" data-roof-view="corner">Ближний угол</button>
+          </div>
+          <p class="roof-explanation" aria-live="polite" hidden></p>
+          <figcaption>Торговый центр со стороны Миасса, 2011. <span class="credit">Sergey Ksen. CC BY 2.0.</span></figcaption>
+        </figure>
+        <div class="reading prose">
+          <p>Оболочку собрали из железобетонных плит. Она перекрыла пространство 102 на 102 метра, и посреди торгового зала обошлись без колонн, которые держали бы крышу. В углах поставили подвижные опоры. Они позволяли покрытию немного смещаться, когда бетон расширялся на жаре или сжимался на холоде. Сам центр закрыт. В декабре 2026 года губернатор говорил о планах открыть в здании общественное пространство.<sup class="note-ref" id="cite-2"><a href="#note-2" aria-label="Сноска 2">2</a></sup></p>
+        </div>
+        <figure class="reading inset">
+          <img src="images/22-chelyabinsk-shell-diagram.png" width="1480" height="840" loading="lazy" decoding="async" alt="Квадрат крыши со стороной 102 метра. На виде сбоку показана железобетонная дуга между угловыми опорами.">
+          <figcaption>Крыша в плане и сбоку. Точки обозначают угловые опоры.<br><a class="enlarge" href="images/22-chelyabinsk-shell-diagram.png">Увеличить схему крыши</a></figcaption>
+        </figure>
+        <div class="reading prose">
+          <p>За двадцать лет до открытия центра ЦК КПСС и Совет министров СССР приняли постановление «Об устранении излишеств в проектировании и строительстве». Проектировщикам предписали снижать стоимость стройки и чаще пользоваться типовыми чертежами. С 1955 года часто начинают отсчёт советского модернизма. Городские здания той поры часто строили по каталогу, а большие залы требовали особого расчёта. В Челябинске крышу спроектировали так, чтобы покупатели могли свободно ходить между отделами.<sup class="note-ref" id="cite-3"><a href="#note-3" aria-label="Сноска 3">3</a></sup></p>
+        </div>
+      </section>
+
+      <section class="story" id="novgorod" aria-labelledby="novgorod-title">
+        <div class="reading prose">
+          <h2 class="city" id="novgorod-title">Великий Новгород</h2>
+          <p>В Великом Новгороде от кремля до театра Достоевского можно дойти по Софийской набережной. Театр открылся в 1987 году на Великой улице. Владимир Сомов из московского Гипротеатра сделал фасад с белыми арками, за которыми находится остеклённое фойе. У каждой арки наверху оставил щель, на месте замкового камня. Издали закругления напоминают формы новгородских церквей.</p>
+          <p>На фотографии 2008 года у театра ещё стоит стела высотой 42 метра. С другого берега она накладывается на фасад, поэтому трудно с первого взгляда понять, где кончается одно сооружение и начинается другое. Стелу разобрали в 2009-м. На снимке 2022 года почти весь кадр занимают арки.<sup class="note-ref" id="cite-4"><a href="#note-4" aria-label="Сноска 4">4</a></sup></p>
+        </div>
+        <div class="pair novgorod wide">
+          <figure>
+            <img src="images/02-novgorod-theatre-stela.jpg" width="1920" height="1440" loading="lazy" decoding="async" alt="Вид через Волхов. Высокая ажурная стела перекрывает часть фасада.">
+            <figcaption><em>2008. С противоположного берега Волхова</em><span class="credit">Ss novgorod. CC BY-SA 3.0.</span></figcaption>
+          </figure>
+          <figure>
+            <img src="images/theatre-2022-1440.webp" width="1440" height="955" loading="lazy" decoding="async" alt="Фасад с белыми разомкнутыми арками и тёмным остеклением вблизи.">
+            <figcaption><em>2022. Фасад с площади</em><span class="credit">Артём Светлов. CC0.</span></figcaption>
+          </figure>
+        </div>
+        <div class="reading prose">
+          <p>Сомов собирался подсвечивать карельский мрамор на фасаде в цветах спектакля, который шёл в тот вечер. Представление должно было начинаться для зрителя ещё на улице. В общий рисунок вошли даже трансформаторная подстанция и вентиляционные шахты. И для перекрытия зрительного зала, и для сооружений вокруг театра использовали одну систему сборных элементов, которую разработал конструктор О. Г. Смирнов.<sup class="note-ref" id="cite-5"><a href="#note-5" aria-label="Сноска 5">5</a></sup></p>
+        </div>
+        <figure class="medium">
+          <img src="images/10-novgorod-theatre-aerial.jpg" width="1920" height="1439" loading="lazy" decoding="async" alt="Театр с воздуха. Рядом с основным корпусом видны башни, площадь и поворот Волхова.">
+          <figcaption>Театр и площадь у Волхова, 2021. <span class="credit">Красный. CC BY-SA 4.0.</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="story" id="kaluga" aria-labelledby="kaluga-title">
+        <div class="caluga-layout wide">
+          <figure class="inset">
+            <img src="images/14-kaluga-young-rocket-builders-1969.jpg" width="1019" height="1024" loading="lazy" decoding="async" alt="Двое школьников с моделью ракеты. Над ними видна белая выпуклость планетария.">
+            <figcaption>Школьники с моделью ракеты у музея, 1969. <span class="credit">Олег Иванов, архив РИА Новости, № 566218. CC BY-SA 3.0.</span></figcaption>
+          </figure>
+          <div class="prose">
+            <h2 class="city" id="kaluga-title">Калуга</h2>
+            <p>У калужского Музея истории космонавтики наружную лестницу стоит обойти сбоку. В старом корпусе, который проектировала группа Бориса Бархина, белый объём планетария проходит сквозь плиту кровли. Под плитой его глухая стена вклинивается в полосу окон, над крышей видна белая верхушка. На фотографии 1970 года люди у подножия белой стены едва доходят до нижнего ряда окон.<sup class="note-ref" id="cite-6"><a href="#note-6" aria-label="Сноска 6">6</a></sup></p>
+          </div>
+        </div>
+        <figure class="reading inset">
+          <img src="images/04-kaluga-museum-1970.jpg" width="960" height="979" loading="lazy" decoding="async" alt="На снимке 1970 года у подножия наружной лестницы стоят люди. Объём планетария выступает над плитой кровли.">
+          <figcaption>Музей истории космонавтики в 1970 году. <span class="credit">А. Блохнин, архив РИА Новости, № 516635. CC BY-SA 3.0.</span></figcaption>
+        </figure>
+        <figure class="film wide">
+          <div class="film-heading">
+            <h3>Калуга в трёх кадрах</h3>
+            <p>Фотоочерк · 12 секунд · без звука</p>
+          </div>
+          <video src="images/kaluga-film.mp4" poster="images/kaluga-film-poster.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Фотоочерк о калужском Музее истории космонавтики">
+            <a href="images/kaluga-film.mp4">Открыть фотоочерк</a>
+          </video>
+          <figcaption>Школьники у музея в 1969 году, планетарий в 1971-м и площадь с ракетой в 2022-м. <a href="https://ok.ru/video/7169284835980">Кинохроника 1970 года на ОК</a>.</figcaption>
+        </figure>
+        <div class="reading prose">
+          <p>Первый камень в основание музея в 1961 году заложил Юрий Гагарин. В октябре 1967-го на улице Академика Королёва, 2, открылись залы, где поместилась космическая техника. До деревянного дома Циолковского отсюда можно дойти пешком. На втором этаже учёный работал, на веранде у него была мастерская.<sup class="note-ref" id="cite-7"><a href="#note-7" aria-label="Сноска 7">7</a></sup></p>
+        </div>
+        <div class="pair wide">
+          <figure>
+            <img src="images/16-kaluga-museum-square-and-vostok.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Ракета «Восток» в левой части музейной площади, белый корпус с планетарием справа.">
+            <figcaption><em>Музей истории космонавтики</em>Улица Академика Королёва, 2. <span class="credit">Sergey Sebelev, 2022. CC BY-SA 4.0.</span></figcaption>
+          </figure>
+          <figure>
+            <img src="images/17-kaluga-tsiolkovsky-house.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Двухэтажный деревянный дом Циолковского за оградой.">
+            <figcaption><em>Дом Циолковского</em>Улица Циолковского, 79. <span class="credit">Sergey Sebelev, 2022. CC BY-SA 4.0.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="story" id="pushchino" aria-labelledby="pushchino-title">
+        <div class="reading"><h2 class="city" id="pushchino-title">Пущино</h2></div>
+        <figure class="wide panorama">
+          <div class="panorama-view" id="oka-view" tabindex="0" role="region" aria-label="Горизонтальная панорама Оки">
+            <img src="images/20-pushchino-oka-panorama.jpg" width="1920" height="403" loading="lazy" decoding="async" alt="Долина Оки с высоты: лес на склоне и дальний берег.">
+          </div>
+          <label class="panorama-control" hidden>Двигать панораму <input id="panorama-range" type="range" min="0" max="100" value="0" aria-controls="oka-view"></label>
+          <figcaption>Вид на Оку, 2010. <span class="credit">Андрей Александрович…. CC BY 3.0.</span></figcaption>
+        </figure>
+        <div class="terrain-layout wide">
+          <div class="prose">
+            <p>В Пущине на старом чертеже можно разглядеть сразу целый город. На схеме 1956 года участки институтов лежат на ровной земле наверху, жилые дома спускаются по склону к Оке. Между ними проектировщики отводили место для широкой полосы зелени. У «Усадьбы Пущино» есть и более поздний генплан 1963 года, работы Юрия Платонова и Владимира Когана. С этими схемами интересно пройти от научных корпусов к жилью и посмотреть, где дорога действительно идёт через зелёную зону.<sup class="note-ref" id="cite-8"><a href="#note-8" aria-label="Сноска 8">8</a></sup></p>
+          </div>
+          <figure class="inset">
+            <img src="images/23-pushchino-slope-diagram.png" width="1480" height="930" loading="lazy" decoding="async" alt="Условный разрез склона. Институты на ровном участке, за полосой зелени жилые корпуса спускаются к Оке.">
+            <figcaption>По схеме 1956 года институты отделяла от жилых кварталов полоса зелени шириной 200 метров.<br><a class="enlarge" href="images/23-pushchino-slope-diagram.png">Увеличить схему Пущина</a></figcaption>
+          </figure>
+        </div>
+        <div class="pair medium">
+          <figure>
+            <img src="images/06-pushchino-institute.jpg" width="1920" height="1265" loading="lazy" decoding="async" alt="Институтский корпус зимой: ряд окон слева, низкий вход справа.">
+            <figcaption>Институт фундаментальных проблем биологии РАН, 2021. <span class="credit">Артём Светлов. CC BY 2.0.</span></figcaption>
+          </figure>
+          <figure>
+            <img src="images/19-pushchino-house-of-scientists.jpg" width="1920" height="1273" loading="lazy" decoding="async" alt="Низкое здание Дома учёных в снегу. Над входом видна надпись.">
+            <figcaption>Дом учёных, 2021. <span class="credit">Артём Светлов. CC BY 2.0.</span></figcaption>
+          </figure>
+        </div>
+        <div class="reading prose">
+          <p>В микрорайоне АБ по дороге можно свернуть к бывшей столовой «Зеленая Зона». Её строили в 1968 и 1969 годах по типовому проекту. Мозаику «Древо жизни» на фасаде выложил Виталий Петров, подписывавшийся Витти Праски. В красном кольце посередине видна фигура, похожая на схему молекулы. У столовой были свои интерьеры и роспись Эльвиры Якобсон. От них ничего не осталось. Мозаику по-прежнему можно увидеть с улицы.<sup class="note-ref" id="cite-9"><a href="#note-9" aria-label="Сноска 9">9</a></sup></p>
+        </div>
+        <figure class="medium">
+          <div class="local-map">
+            <iframe src="https://yandex.ru/map-widget/v1/?ll=37.60755,54.8324&amp;z=16&amp;pt=37.606082,54.832419,pm2rdm~37.609035,54.832298,pm2rdm"
+              width="900" height="415" loading="lazy" title="Пущино: институт и мозаика на Институтской улице" allowfullscreen></iframe>
+          </div>
+          <figcaption>Институтская улица. Слева отмечен ракурс съёмки института, справа фасад столовой с «Древом жизни».</figcaption>
+        </figure>
+      </section>
+
+      <section class="practical reading prose" aria-labelledby="practical-title">
+        <h2 id="practical-title">Как искать в своём городе</h2>
+        <p>Возьмите знакомое здание. Узнайте, как раньше назывался ДК у остановки или к какому заводу относилась столовая. В поиске к старому названию добавьте «строительство» или «открытие». В заметке из городской подшивки могут назвать архитектора или рассказать, как монтировали крышу.</p>
+        <p>Дальше пригодится PastVu, карта старых фотографий. На старом снимке сначала определите, где стоял фотограф. Для привязки подойдут угол соседнего дома или поворот улицы. Если прежнюю точку застроили, обойдите здание. У ДК со двора бывает видна высокая глухая коробка сцены. Её проще сопоставить со старым снимком, когда у главного входа уже сменили вывеску и переделали фасад.<sup class="note-ref" id="cite-10"><a href="#note-10" aria-label="Сноска 10">10</a></sup></p>
+      </section>
+    </article>
+
+    <section class="map-section" id="map" aria-labelledby="map-title">
+      <div class="wide">
+      <h2 id="map-title">Адреса на карте</h2>
+      <div class="map-layout">
+        <div class="map-ui">
+          <div class="map-modes" role="group" aria-label="Масштаб карты по городу" hidden>
+            <button type="button" aria-pressed="true" data-map-city="all">Все города</button>
+            <button type="button" aria-pressed="false" data-map-city="chelyabinsk">Челябинск</button>
+            <button type="button" aria-pressed="false" data-map-city="novgorod">Великий Новгород</button>
+            <button type="button" aria-pressed="false" data-map-city="kaluga">Калуга</button>
+            <button type="button" aria-pressed="false" data-map-city="pushchino">Пущино</button>
+          </div>
+          <div class="map-panel">
+            <iframe id="overview-map" src="https://yandex.ru/map-widget/v1/?ll=46.5,56.2&amp;z=3&amp;pt=61.392444,55.173223,pm2rdm~31.281483,58.529781,pm2rdm~36.230726,54.517075,pm2rdm~36.230249,54.511151,pm2rdm~37.606082,54.832419,pm2rdm~37.609035,54.832298,pm2rdm"
+              width="900" height="540" title="Шесть объектов лонгрида на Яндекс Карте" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <p class="map-caption"><a id="open-overview" href="https://yandex.ru/maps/?ll=46.5,56.2&amp;z=3&amp;pt=61.392444,55.173223,pm2rdm~31.281483,58.529781,pm2rdm~36.230726,54.517075,pm2rdm~36.230249,54.511151,pm2rdm~37.606082,54.832419,pm2rdm~37.609035,54.832298,pm2rdm&amp;l=map">Открыть в Яндекс Картах</a></p>
+        </div>
+        <ul class="places">
+          <li>
+            <h3>Челябинск</h3>
+            <ul class="place-list">
+              <li id="place-chelyabinsk"><a href="https://yandex.ru/maps/?pt=61.392444,55.173223&amp;z=17&amp;l=map" data-point="61.392444,55.173223">Торговый центр<br>Каслинская улица, 64</a><small>За обеими дугами крыши идите на противоположный берег Миасса.</small></li>
+            </ul>
+          </li>
+          <li>
+            <h3>Великий Новгород</h3>
+            <ul class="place-list">
+              <li id="place-novgorod"><a href="https://yandex.ru/maps/?pt=31.281483,58.529781&amp;z=17&amp;l=map" data-point="31.281483,58.529781">Театр Достоевского<br>Великая улица, 14</a><small>Весь ансамбль виден со стороны Волхова.</small></li>
+            </ul>
+          </li>
+          <li>
+            <h3>Калуга</h3>
+            <ul class="place-list">
+              <li id="place-kaluga-museum"><a href="https://yandex.ru/maps/?pt=36.230726,54.517075&amp;z=17&amp;l=map" data-point="36.230726,54.517075">Музей истории космонавтики<br>Улица Академика Королёва, 2</a></li>
+              <li id="place-kaluga-house"><a href="https://yandex.ru/maps/?pt=36.230249,54.511151&amp;z=17&amp;l=map" data-point="36.230249,54.511151">Дом-музей Циолковского<br>Улица Циолковского, 79</a></li>
+            </ul>
+          </li>
+          <li>
+            <h3>Пущино</h3>
+            <ul class="place-list">
+              <li id="place-pushchino-institute"><a href="https://yandex.ru/maps/?pt=37.606082,54.832419&amp;z=17&amp;l=map" data-point="37.606082,54.832419">Институт фундаментальных проблем биологии РАН<br>Институтская улица</a><small>Метка показывает точку съёмки фотографии института.</small></li>
+              <li id="place-pushchino-mosaic"><a href="https://yandex.ru/maps/?pt=37.609035,54.832298&amp;z=17&amp;l=map" data-point="37.609035,54.832298">Мозаика «Древо жизни»<br>Институтская улица, 3А</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <section class="archive wide" id="archive" aria-label="Дополнительные фотографии" tabindex="-1">
+      <details>
+        <summary>Ещё фотографии</summary>
+        <div class="archive-group">
+          <h3>Челябинск</h3>
+          <div class="archive-photos">
+            <figure>
+              <img src="images/08-chelyabinsk-miass-bank.jpg" width="1920" height="986" loading="lazy" decoding="async" alt="Миасс и Торговый центр за деревьями на противоположном берегу.">
+              <figcaption>Берег Миасса, 2021. Вячеслав Бухаров. CC BY-SA 4.0.</figcaption>
+            </figure>
+            <figure>
+              <img src="images/09-chelyabinsk-storefront-2011.jpg" width="1920" height="848" loading="lazy" decoding="async" alt="Фронтальный вид на Торговый центр с красной вывеской под синей кромкой крыши.">
+              <figcaption>Фасад с вывеской, 2011. Sergey Ksen. CC BY 2.0.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="archive-group">
+          <h3>Великий Новгород</h3>
+          <div class="archive-photos">
+            <figure>
+              <img src="images/12-novgorod-theatre-ensemble.jpg" width="1920" height="1217" loading="lazy" decoding="async" alt="Театр в боковом свете, по краям небольшие здания ансамбля.">
+              <figcaption>Театр и постройки вокруг него, 2014. Ludvig14. CC BY-SA 4.0.</figcaption>
+            </figure>
+            <figure>
+              <img src="images/11-novgorod-theatre-restoration.jpg" width="1920" height="1263" loading="lazy" decoding="async" alt="Театр во время ремонта, часть площади закрыта строительной оградой.">
+              <figcaption>Театр во время работ, 2025. Александр Сигачёв. CC BY-SA 4.0.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="archive-group">
+          <h3>Калуга</h3>
+          <div class="archive-photos">
+            <figure>
+              <img src="images/13-kaluga-museum-1971.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Цветной архивный кадр музея со стороны террасы и лестницы.">
+              <figcaption>Музей со стороны лестницы, 1971. А. М. Шагин, Главархив Москвы / mos.ru. CC BY 4.0.</figcaption>
+            </figure>
+            <figure>
+              <img src="images/05-kaluga-museum-square.jpg" width="960" height="640" loading="lazy" decoding="async" alt="Старый корпус Музея истории космонавтики со стороны площади без прохожих на переднем плане.">
+              <figcaption>Вид с музейной площади, 2002. Errabee. CC BY-SA 3.0.</figcaption>
+            </figure>
+            <figure>
+              <img src="images/15-kaluga-glazing-detail.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Край бетонной плиты нависает над длинной полосой остекления.">
+              <figcaption>Остекление фасада, 2021. Денис Носов. CC0.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="archive-group">
+          <h3>Пущино</h3>
+          <div class="archive-photos">
+            <figure>
+              <img src="images/18-pushchino-microdistrict-ab.jpg" width="1920" height="1280" loading="lazy" decoding="async" alt="Фрагмент бетонного фасада в микрорайоне АБ, вид со двора.">
+              <figcaption>Микрорайон АБ, 2014. orange303. CC BY 2.0.</figcaption>
+            </figure>
+            <figure>
+              <img src="images/21-pushchino-microdistrict-d-panorama.jpg" width="1920" height="532" loading="lazy" decoding="async" alt="Панорама микрорайона Д. Между жилыми корпусами широкая зелёная площадка и дорожка.">
+              <figcaption>Микрорайон Д, 2016. Lamotz. CC BY-SA 4.0.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section class="notes reading" id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Сноски</h2>
+      <ol>
+        <li id="note-1"><a href="https://www.chodb.ru/upload/kraevedenie/kalendar-znamenatelnykh-dat/Калейдоскоп%20дат,%20событий.%20Имён.%202025.%20Чел.%20обл.pdf#page=55">Челябинская областная детская библиотека</a>. <a href="https://archi.ru/projects/russia/12908/chelyabinskii-torgovyi-centr">Карточка проекта</a>. <a class="return" href="#cite-1" aria-label="Назад к сноске 1 в тексте">К тексту</a></li>
+        <li id="note-2"><a href="https://uralpress.ru/news/kultura/chelyabinskiy-torgovyy-centr-mozhet-poluchit-status-obekta-kulturnogo-naslediya">Устройство оболочки</a>. <a href="https://uralpress.ru/news/stala-izvestna-sudba-torgovogo-centra-v-chelyabinske-2026-12-03">Планы реконструкции</a>. <a href="https://www.skf-bgtu.ru/media/docs/university_science/%21%21%21%21sbornik%202021%202%2812%29.pdf#page=54">Техническое описание крыши</a>. <a class="return" href="#cite-2" aria-label="Назад к сноске 2 в тексте">К тексту</a></li>
+        <li id="note-3"><a href="https://base.garant.ru/6547061/">Текст постановления</a>. <a href="https://russiandesignmuseum.ru/events/postanovlenie-ob-ustranenii-izlishestv-v-proektirovanii-i-stroitelstve-1955/">Российский музей дизайна</a>. <a class="return" href="#cite-3" aria-label="Назад к сноске 3 в тексте">К тексту</a></li>
+        <li id="note-4"><a href="https://www.novgorod.ru/read/information/sightseen/novgorod/drama/">История театра и стелы</a>. <a class="return" href="#cite-4" aria-label="Назад к сноске 4 в тексте">К тексту</a></li>
+        <li id="note-5"><a href="https://archi.ru/russia/76704/totalnyi-teatr">Владимир Иванов, «Тотальный театр»</a>. <a class="return" href="#cite-5" aria-label="Назад к сноске 5 в тексте">К тексту</a></li>
+        <li id="note-6"><a href="https://archi.ru/russia/93284/sotvorenie-mira">Archi.ru, о старом и новом корпусах</a>. <a class="return" href="#cite-6" aria-label="Назад к сноске 6 в тексте">К тексту</a></li>
+        <li id="note-7"><a href="https://gmik.ru/otdely/muzey-kosmonavtiki/">История музея</a>. <a href="https://visit-kaluga.ru/catalog/entry/dom-muzej-k-e-ciolkovskogo/">Дом-музей Циолковского</a>. <a class="return" href="#cite-7" aria-label="Назад к сноске 7 в тексте">К тексту</a></li>
+        <li id="note-8"><a href="https://usadba-pushchino.ru/genplanpsn">Генпланы Пущина 1956 и 1963 годов</a>. <a href="https://archi.ru/elpub/99025/d-i-mikheikin-naukograd-puschino---e-obrazy-sovremennosti">Дмитрий Михейкин о научных корпусах Пущина</a>. <a class="return" href="#cite-8" aria-label="Назад к сноске 8 в тексте">К тексту</a></li>
+        <li id="note-9"><a href="https://usadba-pushchino.ru/sightsees">История столовой и фотография мозаики</a>. <a class="return" href="#cite-9" aria-label="Назад к сноске 9 в тексте">К тексту</a></li>
+        <li id="note-10"><a href="https://pastvu.com/">PastVu, карта старых фотографий</a>. <a class="return" href="#cite-10" aria-label="Назад к сноске 10 в тексте">К тексту</a></li>
+      </ol>
+      <details class="photo-credits">
+        <summary>Авторы и лицензии фотографий</summary>
+        <ul>
+          <li>Челябинский Торговый центр, 2025. Вячеслав Бухаров. <a href="https://commons.wikimedia.org/wiki/File:Views_from_360%C2%B0_Ferris_Wheel_in_Chelyabinsk_(August_2025)_-_0_25.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li>Торговый центр со стороны Миасса, 2011. Sergey Ksen. <a href="https://commons.wikimedia.org/wiki/File:Trade_center_(13125928044).jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+          <li>2008. С противоположного берега Волхова · Ss novgorod. <a href="https://commons.wikimedia.org/wiki/File:Theatre_Velikiy_Novgorod.JPG">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+          <li>2022. Фасад с площади · Артём Светлов. <a href="https://commons.wikimedia.org/wiki/File:Velikiy_Novgorod_theatre.jpg">Оригинал</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</li>
+          <li>Театр и площадь у Волхова, 2021. Красный. <a href="https://commons.wikimedia.org/wiki/File:Великий_Новгород,_драмтеатр_сверху.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li>Школьники с моделью ракеты у музея, 1969. Олег Иванов, архив РИА Новости, № 566218. <a href="https://commons.wikimedia.org/wiki/File:RIAN_archive_566218_Young_rocket_constructors.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+          <li>Музей истории космонавтики в 1970 году. А. Блохнин, архив РИА Новости, № 516635. <a href="https://commons.wikimedia.org/wiki/File:RIAN_archive_516635_Astronautics_Museum.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+          <li>Музей истории космонавтики · Улица Академика Королёва, 2. Sergey Sebelev, 2022. <a href="https://commons.wikimedia.org/wiki/File:Калуга._Территория_музея_истории_космонавтики.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li>Дом Циолковского · Улица Циолковского, 79. Sergey Sebelev, 2022. <a href="https://commons.wikimedia.org/wiki/File:Калуга._Дом-музей_К.Э._Циолковского.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li>Вид на Оку, 2010. Андрей Александрович…. <a href="https://commons.wikimedia.org/wiki/File:Вид_на_Оку_-_panoramio_-_Андрей_Александрович….jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>
+          <li>Институт фундаментальных проблем биологии РАН, 2021. Артём Светлов. <a href="https://commons.wikimedia.org/wiki/File:Здание_ИФПБ_РАН_в_Пущино_27.03.2021.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+          <li>Дом учёных, 2021. Артём Светлов. <a href="https://commons.wikimedia.org/wiki/File:Дом_учёных_в_Пущино_27.03.2021.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+          <li>Берег Миасса, 2021. Вячеслав Бухаров. <a href="https://commons.wikimedia.org/wiki/File:Chelyabinsk-2021_-_46.jpeg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li>Фасад с вывеской, 2011. Sergey Ksen. <a href="https://commons.wikimedia.org/wiki/File:Trade_center_(13125740593).jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+          <li>Театр и постройки вокруг него, 2014. Ludvig14. <a href="https://commons.wikimedia.org/wiki/File:VNovgorod_DostoevskyTheatre_VN236.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li>Театр во время работ, 2025. Александр Сигачёв. <a href="https://commons.wikimedia.org/wiki/File:Veliky_Novgorod_-_Dostoevsky_Drama_Theatre_-_2025-08_-_p01.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li>Музей со стороны лестницы, 1971. А. М. Шагин, Главархив Москвы / mos.ru. <a href="https://commons.wikimedia.org/wiki/File:Tsiolkovsky_Museum_1971.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+          <li>Вид с музейной площади, 2002. Errabee. <a href="https://commons.wikimedia.org/wiki/File:Space_museum_(Kaluga).jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+          <li>Остекление фасада, 2021. Денис Носов. <a href="https://commons.wikimedia.org/wiki/File:Здание_Государственного_музея_истории_космонавтики_(51245961497).jpg">Оригинал</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</li>
+          <li>Микрорайон АБ, 2014. orange303. <a href="https://commons.wikimedia.org/wiki/File:Микрорайон_АБ,_18А_в_Пущино_09.11.2014.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+          <li>Микрорайон Д, 2016. Lamotz. <a href="https://commons.wikimedia.org/wiki/File:Panorama_des_Mikrorajons_D,_Puschtschino.jpg">Оригинал</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wide footer-links">
+      <a href="#top">К началу статьи</a>
+      <a href="map-points.kml" download>Скачать метки KML</a>
+    </div>
+  </footer>
+  <script>
+    const roofTools = document.querySelector('#roof-reader .tools');
+    const roofButtons = roofTools.querySelectorAll('button');
+    const roofOverlay = document.querySelector('.roof-overlay');
+    const roofExplanation = document.querySelector('.roof-explanation');
+    const roofViews = {
+      photo: 'Вид с противоположного берега Миасса.',
+      arches: 'Жёлтые линии показывают две стороны одной железобетонной оболочки.',
+      corner: 'Круг отмечает район угловой опоры. На снимке её закрывают деревья и фасад.'
+    };
+
+    for (const button of roofButtons) {
+      button.addEventListener('click', () => {
+        const view = button.dataset.roofView;
+        for (const control of roofButtons) control.setAttribute('aria-pressed', control === button);
+        roofOverlay.toggleAttribute('hidden', view === 'photo');
+        document.querySelector('#roof-arches').toggleAttribute('hidden', view !== 'arches');
+        document.querySelector('#roof-corner').toggleAttribute('hidden', view !== 'corner');
+        roofExplanation.textContent = roofViews[view];
+      });
+    }
+    roofExplanation.textContent = roofViews.photo;
+    roofTools.hidden = false;
+    roofExplanation.hidden = false;
+
+    const panorama = document.querySelector('#oka-view');
+    const range = document.querySelector('#panorama-range');
+    const panoramaWidth = () => panorama.scrollWidth - panorama.clientWidth;
+    function syncPanorama() {
+      const distance = panoramaWidth();
+      range.parentElement.hidden = distance <= 1;
+      range.value = distance > 1 ? Math.round(100 * panorama.scrollLeft / distance) : 0;
+    }
+    range.addEventListener('input', () => {
+      panorama.scrollLeft = panoramaWidth() * Number(range.value) / 100;
+    });
+    panorama.addEventListener('scroll', syncPanorama, { passive: true });
+    const panoramaResize = new ResizeObserver(syncPanorama);
+    panoramaResize.observe(panorama);
+    panoramaResize.observe(panorama.querySelector('img'));
+    syncPanorama();
+
+    const mapFrame = document.querySelector('#overview-map');
+    const mapModes = document.querySelector('.map-modes');
+    const mapButtons = mapModes.querySelectorAll('button');
+    const mapLink = document.querySelector('#open-overview');
+    const positions = {
+      all: { center: '46.5,56.2', zoom: '3' },
+      chelyabinsk: { center: '61.392444,55.173223', zoom: '16' },
+      novgorod: { center: '31.281483,58.529781', zoom: '16' },
+      kaluga: { center: '36.23048,54.5141', zoom: '15' },
+      pushchino: { center: '37.60755,54.8324', zoom: '16' }
+    };
+    for (const button of mapButtons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const city = button.dataset.mapCity;
+        const selector = city === 'all' ? '[data-point]' : `[id^="place-${city}"] [data-point]`;
+        const points = Array.from(document.querySelectorAll(selector), (link) => link.dataset.point + ',pm2rdm');
+        const { center, zoom } = positions[city];
+        const query = new URLSearchParams({ ll: center, z: zoom, pt: points.join('~') });
+        mapFrame.src = 'https://yandex.ru/map-widget/v1/?' + query.toString();
+        query.set('l', 'map');
+        mapLink.href = 'https://yandex.ru/maps/?' + query.toString();
+        for (const control of mapButtons) control.setAttribute('aria-pressed', control === button);
+      });
+    }
+    mapModes.hidden = false;
+  </script>
+</body>
+</html>
