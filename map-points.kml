@@ -32,5 +32,15 @@
       <description>Институтская улица, 3А. Панно Виталия Петрова на фасаде бывшей столовой «Зеленая Зона».</description>
       <Point><coordinates>37.609035,54.832298,0</coordinates></Point>
     </Placemark>
+    <Placemark>
+      <name>Краснодар. Дом книги</name>
+      <description>Красная улица, 43. Вдоль витрин видны примыкающие жилые корпуса. Мозаика находится на торце соседнего дома Аведовых.</description>
+      <Point><coordinates>38.970463,45.026195,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Новосибирск. Театр «Глобус»</name>
+      <description>Каменская улица, 1. Сравните вид с улицы и со стороны чаши перед фасадом.</description>
+      <Point><coordinates>82.928336,55.025266,0</coordinates></Point>
+    </Placemark>
   </Document>
 </kml>

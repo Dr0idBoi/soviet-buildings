@@ -1,6 +1,6 @@
 # Иллюстрации для лонгрида
 
-В папке [images](images) собраны 21 фотография и две поясняющие схемы. Первые шесть снимков приведены с подписями и лицензиями в [тексте лонгрида](sovetskiy-modernizm.md). Дополнительные фотографии сохранены в размере, который отдаёт Wikimedia Commons по запросу ширины 1920 пикселей. Страницы оригиналов пригодятся для подбора кадра большего размера и атрибуции.
+В папке [images](images) собраны 25 фотографий, две поясняющие схемы и производные файлы для сайта. Первые шесть снимков приведены с подписями и лицензиями в [тексте лонгрида](sovetskiy-modernizm.md). Страницы оригиналов пригодятся для подбора кадра большего размера и атрибуции.
 
 ## Челябинск
 
@@ -28,6 +28,16 @@
 - [19-pushchino-house-of-scientists.jpg](images/19-pushchino-house-of-scientists.jpg) · 1920 × 1273, 2021. Дом учёных. Чёрно-белый зимний кадр, подпись над входом читается при увеличении. Фото Artem Svetlov. [Оригинал](<https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC_%D1%83%D1%87%D1%91%D0%BD%D1%8B%D1%85_%D0%B2_%D0%9F%D1%83%D1%89%D0%B8%D0%BD%D0%BE_27.03.2021.jpg>) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
 - [20-pushchino-oka-panorama.jpg](images/20-pushchino-oka-panorama.jpg) · 1920 × 403, 2010. Панорама Оки. Широкий кадр для перехода от генплана к прогулке. Фото Андрей Александрович…. [Оригинал](<https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%9E%D0%BA%D1%83_-_panoramio_-_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87%E2%80%A6.jpg>) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
 - [21-pushchino-microdistrict-d-panorama.jpg](images/21-pushchino-microdistrict-d-panorama.jpg) · 1920 × 532, 2016. Панорама микрорайона Д. Дома, дорожка и свободное пространство между корпусами. Фото Lamotz. [Оригинал](<https://commons.wikimedia.org/wiki/File:Panorama_des_Mikrorajons_D,_Puschtschino.jpg>) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+
+## Краснодар
+
+- [krasnodar-house-of-books-2012.jpg](images/krasnodar-house-of-books-2012.jpg) Дом книги с Красной улицы, 2012. Hoppy23. [Оригинал](<https://commons.wikimedia.org/wiki/File:Красная_ул.,_43_2.jpg>) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [krasnodar-house-of-books.jpg](images/krasnodar-house-of-books.jpg) Вдоль витрин Дома книги, 2023. Андрей Бутко. [Оригинал](<https://commons.wikimedia.org/wiki/File:2023-02-02._Краснодар_DSC_0624.jpg>) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Новосибирск
+
+- [novosibirsk-globus-2006.jpg](images/novosibirsk-globus-2006.jpg) Со стороны Каменской, 2006. Дмитрий Лебедев. [Оригинал](<https://commons.wikimedia.org/wiki/File:Novosibirsk_Kamenskaya_1.jpg>) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [novosibirsk-globus-2025.jpg](images/novosibirsk-globus-2025.jpg) Со стороны чаши перед театром, 2025. Вячеслав Бухаров. [Оригинал](<https://commons.wikimedia.org/wiki/File:Novosibirsk_Globus_Theatre_(May_2025)_-_0_1.jpg>) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## Поясняющие схемы
 
